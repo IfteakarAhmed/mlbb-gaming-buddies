@@ -5,7 +5,7 @@ Product spec: `docs/SPEC.md` · Decisions & data model: `docs/ARCHITECTURE.md` �
 
 ## Commands
 - DB: `docker compose up -d db` (Docker must be running; Testcontainers needs it too)
-- Backend: `cd backend && ./mvnw verify` (tests) · `./mvnw spring-boot:run`
+- Backend: `cd backend && ./gradlew verify` (tests) · `./gradlew spring-boot:run`
 - Frontend: `cd frontend && npm run dev | lint | typecheck | test | build`
 - API types (backend running): `cd frontend && npm run gen:api`
 - E2E: `cd frontend && npm run e2e`

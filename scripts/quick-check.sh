@@ -10,7 +10,7 @@ changed="$(git status --porcelain 2>/dev/null)"
 fail=0
 
 if [ -f backend/mvnw ] && printf '%s\n' "$changed" | grep -q ' backend/'; then
-  (cd backend && ./mvnw -q -DskipTests compile) 1>&2 || fail=1
+  (cd backend && ./gradlew -q compileJava) 1>&2 || fail=1
 fi
 
 if [ -d frontend/node_modules ] && printf '%s\n' "$changed" | grep -q ' frontend/'; then

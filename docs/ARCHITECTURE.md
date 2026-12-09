@@ -3,7 +3,7 @@
 ## Stack
 | Part | Choice |
 |---|---|
-| Backend | Spring Boot 4.x (latest stable), Java 25 (LTS), Maven |
+| Backend | Spring Boot 4.x (latest stable), Java 25 (LTS), Gradle |
 | Auth | Google OAuth2 login → app-issued JWT in httpOnly, Secure, SameSite cookie; roles PLAYER/CASTER/ADMIN |
 | DB | PostgreSQL, Flyway, JPA (`ddl-auto=validate`) |
 | Realtime | Spring WebSocket + STOMP (auction, live score) |
