@@ -9,7 +9,7 @@ changed="$(git status --porcelain 2>/dev/null)"
 
 fail=0
 
-if [ -f backend/mvnw ] && printf '%s\n' "$changed" | grep -q ' backend/'; then
+if [ -f backend/gradlew ] && printf '%s\n' "$changed" | grep -q ' backend/'; then
   (cd backend && ./gradlew -q compileJava) 1>&2 || fail=1
 fi
 

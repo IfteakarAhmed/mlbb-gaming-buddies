@@ -11,7 +11,7 @@
 | Images | Cloudinary signed direct upload from browser (compress client-side first) |
 | Tests | JUnit 5, Mockito, Testcontainers (Postgres), MockMvc; frontend Vitest + Testing Library; Playwright E2E |
 | Frontend | React + Vite + TypeScript (latest stable), Tailwind v4 (theme tokens only), shadcn/ui, React Router, TanStack Query, React Hook Form + Zod |
-| CI | GitHub Actions: backend verify, frontend lint/typecheck/test/build |
+| CI | GitHub Actions: backend `./gradlew check`, frontend lint/typecheck/test/build |
 | Deploy | Frontend Vercel · Backend Docker on Render/Railway · DB Neon (check free-tier limits before launch) |
 | Monitoring | Sentry (free tier), Spring Actuator health |
 
