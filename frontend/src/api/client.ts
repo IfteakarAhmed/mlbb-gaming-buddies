@@ -3,6 +3,8 @@ import type { components } from './schema'
 export type HealthResponse = components['schemas']['HealthResponse']
 export type MeResponse = components['schemas']['MeResponse']
 export type Role = MeResponse['roles'][number]
+export type Hero = components['schemas']['HeroResponse']
+export type HeroRole = Hero['roleType']
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? ''
 
@@ -63,3 +65,6 @@ export async function getMe(): Promise<MeResponse | null> {
 }
 
 export const logout = () => apiFetch<void>('/api/auth/logout', { method: 'POST' })
+
+/** Active heroes, sorted by name. Public and HTTP-cached by the backend (ETag + max-age). */
+export const getHeroes = () => apiFetch<Hero[]>('/api/heroes')
