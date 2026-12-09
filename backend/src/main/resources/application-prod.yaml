@@ -1,0 +1,41 @@
+# Production profile (SPRING_PROFILES_ACTIVE=prod). Everything comes from env vars; the required ones
+# have NO defaults on purpose, so a missing value fails startup instead of running half-configured.
+server:
+  port: ${PORT:8080}
+  shutdown: graceful
+
+spring:
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+  datasource:
+    url: ${DB_URL}              # jdbc:postgresql://<neon-direct-host>/<db>?sslmode=require
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 5      # small: Neon free tier has few connections
+      minimum-idle: 1
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID}
+            client-secret: ${GOOGLE_CLIENT_SECRET}
+            # Must equal the "Authorized redirect URI" in Google Cloud Console (frontend origin, not the backend).
+            redirect-uri: ${FRONTEND_ORIGIN}/login/oauth2/code/google
+
+app:
+  cors:
+    allowed-origins: ${FRONTEND_ORIGIN}
+  auth:
+    jwt-secret: ${JWT_SECRET}
+    cookie-secure: ${COOKIE_SECURE:true}
+    frontend-url: ${FRONTEND_ORIGIN}
+  cloudinary:
+    url: ${CLOUDINARY_URL:}     # placeholder; used by the media feature in a later phase
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
