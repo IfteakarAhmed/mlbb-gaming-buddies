@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "https://YOUR-BACKEND-HOST/api/:path*" },
+    { "source": "/oauth2/:path*", "destination": "https://YOUR-BACKEND-HOST/oauth2/:path*" },
+    { "source": "/login/oauth2/:path*", "destination": "https://YOUR-BACKEND-HOST/login/oauth2/:path*" },
+    { "source": "/((?!assets/).*)", "destination": "/index.html" }
+  ]
+}

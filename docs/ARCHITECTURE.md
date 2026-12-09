@@ -4,7 +4,7 @@
 | Part | Choice |
 |---|---|
 | Backend | Spring Boot 4.x (latest stable), Java 25 (LTS), Gradle |
-| Auth | Google OAuth2 login → app-issued JWT in httpOnly, Secure, SameSite cookie; roles PLAYER/CASTER/ADMIN |
+| Auth | Google OAuth2 login → app-issued HS256 JWT (`sub` = user id) in httpOnly, Secure, SameSite=Lax cookie `mlbb_token`; roles PLAYER/CASTER/ADMIN. The browser talks only to the frontend origin (Vite proxy / Vercel rewrites) so the cookie is first-party. Every request re-loads the user: bans and role changes apply to existing tokens immediately (authorities come from the DB, not the token). CSRF: XSRF-TOKEN cookie + `X-XSRF-TOKEN` header |
 | DB | PostgreSQL, Flyway, JPA (`ddl-auto=validate`) |
 | Realtime | Spring WebSocket + STOMP (auction, live score) |
 | API docs | springdoc-openapi → frontend types via openapi-typescript |

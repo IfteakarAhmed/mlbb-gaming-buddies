@@ -15,10 +15,36 @@ spring:
           time_zone: UTC
   flyway:
     enabled: true
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID:unset}
+            client-secret: ${GOOGLE_CLIENT_SECRET:unset}
+            scope: openid,email,profile
+            # Browser talks to the backend through the frontend origin (Vite proxy / Vercel rewrite).
+            redirect-uri: ${FRONTEND_ORIGIN:http://localhost:5173}/login/oauth2/code/google
+
+server:
+  # Behind Render/Railway's proxy: honour X-Forwarded-* so redirects and Secure cookies are right.
+  forward-headers-strategy: framework
+  servlet:
+    session:
+      cookie:
+        same-site: lax
+        http-only: true
 
 app:
   cors:
     allowed-origins: ${FRONTEND_ORIGIN:http://localhost:5173}
+  auth:
+    # Required, >= 32 bytes. Generate with: openssl rand -base64 48
+    jwt-secret: ${JWT_SECRET:}
+    ttl: ${JWT_TTL:P7D}
+    cookie-secure: ${COOKIE_SECURE:true}
+    admin-emails: ${ADMIN_EMAILS:}
+    frontend-url: ${FRONTEND_ORIGIN:http://localhost:5173}
 
 management:
   endpoints:
