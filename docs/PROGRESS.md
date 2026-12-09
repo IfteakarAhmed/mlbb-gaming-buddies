@@ -3,10 +3,17 @@
 Update this file at the end of every task. Newest entry on top.
 
 ## Current status
-- Phase: 3 (auth and roles done)
-- Next prompt: P4 (note: the P1 log said "P2 (auth)"; auth was run as P3, so confirm what P2 was meant to be)
+- Phase: 4 (first deployment prepared; awaiting your accounts and confirmation)
+- Next prompt: P5 (note: the P1 log said "P2 (auth)"; auth was run as P3, so confirm what P2 was meant to be)
 
 ## Log
+### P4 — First deployment (2026-12-10)
+- Done: `backend/Dockerfile` (multi-stage Temurin 25 JDK -> JRE alpine, non-root `app` user, `HEALTHCHECK` on `/api/health`, `JAVA_OPTS` with `MaxRAMPercentage=75`, 441 MB) + `.dockerignore`; `application-prod.yaml` (all config from env, required vars have no defaults so startup fails fast, `PORT`, graceful shutdown, Hikari pool 5, springdoc disabled, `CLOUDINARY_URL` placeholder); `render.yaml` Blueprint; `.env.example` prod notes; `docs/DEPLOY.md` (Neon direct host + `sslmode=require`, Render settings and env table, Google redirect URI = Vercel origin, Vercel settings, cookie/CORS reasoning, verification checklist, troubleshooting).
+- Design kept: browser only talks to the Vercel origin (rewrites to Render), so `mlbb_token` stays first-party `SameSite=Lax`; no cookie domain or `SameSite=None` needed. `VITE_API_BASE_URL` must stay unset in Vercel.
+- Tests: `./gradlew check` 52 tests green (new: `ProdProfileTest` binds prod profile from env-style props and asserts hardening; `ProdProfileMissingConfigTest` x7 asserts each required env var has no default). Manually: docker image built and run with `prod` profile against a throwaway Postgres 17: `/api/health` 200, container `healthy`, runs as uid 100 (non-root), `/v3/api-docs` 404, Flyway V1 applied.
+- Next: you create Neon/Render/Vercel/Google accounts and set the values listed in `docs/DEPLOY.md`; you edit `YOUR-BACKEND-HOST` in `frontend/vercel.json`; then confirm login and `/api/health` on the deployed URLs.
+- Known issues: deployed login NOT verified (needs your accounts; first real Google round trip may reveal issues). Render free tier sleeps (30-60 s cold start; first request through Vercel may fail). Single backend instance only (OAuth handshake session in memory). `XSRF-TOKEN` cookie has no `Secure` flag (readable by JS by design; consider adding later). Stale `* 2.class` files appeared in git-ignored `backend/build` and broke one Gradle run; deleted, unrelated to the code.
+
 ### P3 — Authentication and roles (2026-12-10)
 - Done (backend): Flyway `V1__create_users` (`users`, `user_roles`); `User`/`Role` + `UserService`; Google OIDC login (`GoogleOidcUserService`: verified email required, banned users refused, upsert by Google `sub`, `ADMIN_EMAILS` seeds ADMIN); `OAuth2LoginSuccessHandler` swaps the handshake session for our JWT cookie (`mlbb_token`: HttpOnly, Secure, SameSite=Lax); failure handler redirects to `/login?error=banned|failed`; `JwtService` (HS256 pinned, `JWT_SECRET` >= 32 bytes enforced at startup); `JwtCookieAuthenticationFilter` reloads the user every request (ban/role change effective immediately, bad token -> anonymous + cookie cleared); CSRF in SPA mode (`XSRF-TOKEN` cookie + `X-XSRF-TOKEN`, forced by `CsrfCookieFilter`); ProblemDetail 401/403 from the filter chain and from `@PreAuthorize`; `GET /api/me`, `POST /api/auth/logout`; admin API `GET /api/admin/users`, `PUT .../{id}/roles`, `POST .../{id}/ban|unban` (admin cannot ban/demote self).
 - Done (frontend): same-origin proxy (`/oauth2`, `/login/oauth2` added) + `vercel.json` rewrites (placeholder host); `apiFetch` sends XSRF header, handles 204; `useMe`, `useLogout`, `LoginPage` (open-redirect-safe `returnTo`), `AuthDonePage`, `RequireAuth`, `RequireRole`, `AccountPage`, placeholder `AdminPage`, header Login/name/Admin/Log out; `api/schema.d.ts` regenerated.
