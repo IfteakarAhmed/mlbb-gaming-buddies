@@ -32,7 +32,7 @@ app:
     cookie-secure: ${COOKIE_SECURE:true}
     frontend-url: ${FRONTEND_ORIGIN}
   cloudinary:
-    url: ${CLOUDINARY_URL:}     # placeholder; used by the media feature in a later phase
+    url: ${CLOUDINARY_URL:}     # avatar uploads; empty = the upload endpoints answer 503
 
 springdoc:
   api-docs:

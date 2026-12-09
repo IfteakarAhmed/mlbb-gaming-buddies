@@ -12,3 +12,5 @@ app:
     cookie-secure: true
     admin-emails: Boss@Example.com
     frontend-url: http://localhost:5173
+  cloudinary:
+    url: cloudinary://123456789:test-api-secret@demo-cloud
