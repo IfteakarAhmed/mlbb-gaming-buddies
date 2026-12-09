@@ -49,4 +49,6 @@ dependencies {
 
 tasks.named('test') {
 	useJUnitPlatform()
+	// application-test.yaml supplies the JWT secret, dummy Google credentials and ADMIN_EMAILS for tests.
+	systemProperty 'spring.profiles.active', 'test'
 }

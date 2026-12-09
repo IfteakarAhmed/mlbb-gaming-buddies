@@ -11,8 +11,12 @@ export default defineConfig({
   },
   server: {
     proxy: {
+      // The browser only ever talks to this origin, so the auth cookie stays first-party (SameSite=Lax).
+      // No changeOrigin: Spring must see the frontend host to build the Google redirect URI.
       '/api': 'http://localhost:8080',
       '/v3': 'http://localhost:8080',
+      '/oauth2': 'http://localhost:8080',
+      '/login/oauth2': 'http://localhost:8080',
     },
   },
   test: {

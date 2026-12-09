@@ -45,8 +45,9 @@ class HealthIntegrationTest {
 
 	@Test
 	void methodNotAllowedIsProblemDetail() throws Exception {
-		mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post("/api/health").with(
-				org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user("u")))
+		mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post("/api/health")
+				.with(org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user("u"))
+				.cookie(new jakarta.servlet.http.Cookie("XSRF-TOKEN", "t")).header("X-XSRF-TOKEN", "t"))
 				.andExpect(status().isMethodNotAllowed())
 				.andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
 				.andExpect(jsonPath("$.status").value(405));
