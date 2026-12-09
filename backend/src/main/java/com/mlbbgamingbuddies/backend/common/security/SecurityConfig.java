@@ -52,7 +52,7 @@ public class SecurityConfig {
 						.successHandler(successHandler)
 						.failureHandler(failureHandler))
 				.authorizeHttpRequests(auth -> auth
-						.requestMatchers(HttpMethod.GET, "/api/health", "/actuator/health", "/actuator/health/**").permitAll()
+						.requestMatchers(HttpMethod.GET, "/api/health", "/api/heroes", "/actuator/health", "/actuator/health/**").permitAll()
 						.requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
 						.requestMatchers("/oauth2/**", "/login/oauth2/**", "/login").permitAll()
 						.requestMatchers(HttpMethod.POST, "/api/auth/logout").permitAll()

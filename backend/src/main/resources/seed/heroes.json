@@ -1,0 +1,14 @@
+[
+  { "name": "Alucard", "roleType": "FIGHTER", "imageUrl": null, "active": true },
+  { "name": "Angela", "roleType": "SUPPORT", "imageUrl": null, "active": true },
+  { "name": "Balmond", "roleType": "FIGHTER", "imageUrl": null, "active": true },
+  { "name": "Eudora", "roleType": "MAGE", "imageUrl": null, "active": true },
+  { "name": "Franco", "roleType": "TANK", "imageUrl": null, "active": true },
+  { "name": "Gusion", "roleType": "ASSASSIN", "imageUrl": null, "active": true },
+  { "name": "Lancelot", "roleType": "ASSASSIN", "imageUrl": null, "active": true },
+  { "name": "Layla", "roleType": "MARKSMAN", "imageUrl": null, "active": true },
+  { "name": "Miya", "roleType": "MARKSMAN", "imageUrl": null, "active": true },
+  { "name": "Nana", "roleType": "MAGE", "imageUrl": null, "active": true },
+  { "name": "Saber", "roleType": "ASSASSIN", "imageUrl": null, "active": true },
+  { "name": "Tigreal", "roleType": "TANK", "imageUrl": null, "active": true }
+]
