@@ -60,7 +60,7 @@ Then add the environment variables:
 | `COOKIE_SECURE` | `true` | yes (default) |
 | `ADMIN_EMAILS` | comma-separated Google emails that become ADMIN at login | yes for first admin |
 | `JWT_TTL` | e.g. `P7D` (default) | no |
-| `CLOUDINARY_URL` | `cloudinary://<key>:<secret>@<cloud>` from the Cloudinary dashboard. Not used yet; safe to leave empty | no |
+| `CLOUDINARY_URL` | `cloudinary://<key>:<secret>@<cloud>` from the Cloudinary dashboard (API Keys). Needed for avatar uploads; when empty the upload endpoints answer 503 and everything else works | no |
 
 Do not set `PORT`: Render injects it and the app reads it.
 

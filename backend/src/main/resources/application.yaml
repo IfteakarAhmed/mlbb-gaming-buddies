@@ -46,6 +46,10 @@ app:
     admin-emails: ${ADMIN_EMAILS:}
     frontend-url: ${FRONTEND_ORIGIN:http://localhost:5173}
 
+  cloudinary:
+    # cloudinary://<api key>:<api secret>@<cloud name>; empty = avatar uploads answer 503
+    url: ${CLOUDINARY_URL:}
+
 management:
   endpoints:
     web:

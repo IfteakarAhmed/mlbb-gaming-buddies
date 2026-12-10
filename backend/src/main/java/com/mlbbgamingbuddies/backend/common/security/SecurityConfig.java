@@ -53,6 +53,8 @@ public class SecurityConfig {
 						.failureHandler(failureHandler))
 				.authorizeHttpRequests(auth -> auth
 						.requestMatchers(HttpMethod.GET, "/api/health", "/api/heroes", "/actuator/health", "/actuator/health/**").permitAll()
+						// Public profile page; what it returns is filtered per viewer in PlayerProfileMapper.
+						.requestMatchers(HttpMethod.GET, "/api/players/{id:\\d+}").permitAll()
 						.requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
 						.requestMatchers("/oauth2/**", "/login/oauth2/**", "/login").permitAll()
 						.requestMatchers(HttpMethod.POST, "/api/auth/logout").permitAll()
